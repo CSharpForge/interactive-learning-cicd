@@ -1,0 +1,54 @@
+{
+  "title": "Run tests in parallel",
+  "body": "A slow test suite is the most common reason pipelines feel slow. Split it across runners and watch the clock.",
+  "notice": "Add runners with the slider. Wall time shrinks, but machine time stays the same: you pay in machines, not in work.",
+  "controls": {
+    "runners": {
+      "label": "Runners"
+    }
+  },
+  "steps": {
+    "queue": {
+      "short": "Queue",
+      "title": "{{suites}} suites wait in line",
+      "body": "The test run is split into {{suites}} suites. One machine would need {{total}} seconds to run them all.",
+      "changed": "{{suites}} suites queued"
+    },
+    "split": {
+      "short": "Split",
+      "title": "The queue splits the work",
+      "body": "Suites are handed out longest first, so every runner ends up with about the same amount of work.",
+      "changed": "{{n}} runners ready"
+    },
+    "run": {
+      "short": "Run",
+      "title": "Everyone runs at once",
+      "body": "All {{n}} runners work at the same time. Each one shows how many suites it has and how long they take.",
+      "changed": "Tests running on {{n}} runners"
+    },
+    "early": {
+      "short": "Early",
+      "title": "The light runners finish first",
+      "body": "Runners with less work finish early and sit idle while the busiest one is still going.",
+      "changed": "Waiting for the slowest runner"
+    },
+    "last": {
+      "short": "Done",
+      "title": "The slowest runner sets the time",
+      "body": "The step is only finished when the slowest runner is, so the wall time is {{wall}} seconds.",
+      "changed": "Wall time: {{wall}} s"
+    },
+    "result": {
+      "short": "Speed-up",
+      "title": "Faster, same work",
+      "body": "The work is still {{total}} seconds of machine time, but you only wait {{wall}} seconds: {{speedup}} times faster.",
+      "changed": "Speed-up: {{speedup}}×"
+    },
+    "limit": {
+      "short": "Limit",
+      "title": "Gains get smaller",
+      "body": "One more runner would only get you to {{next}} seconds, and nothing can beat the longest single suite ({{longest}} seconds). Split big suites to go further.",
+      "changed": "Longest suite: {{longest}} s"
+    }
+  }
+}

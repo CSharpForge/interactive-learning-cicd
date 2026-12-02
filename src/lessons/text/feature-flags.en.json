@@ -1,0 +1,63 @@
+{
+  "title": "Feature flags",
+  "body": "Ship code switched off, then turn it on for some users. Turning it back off needs no deploy.",
+  "notice": "A flag separates deploying from releasing: the code ships first, and users see it later.",
+  "controls": {
+    "rollout": {
+      "label": "Users who get the feature"
+    },
+    "bug": {
+      "label": "The feature has a bug"
+    }
+  },
+  "steps": {
+    "ship": {
+      "short": "Ship",
+      "title": "Deploy with the flag off",
+      "body": "The new code goes to every server, but a flag keeps it switched off. Users notice no change.",
+      "changed": "Feature on for 0% of users"
+    },
+    "enable": {
+      "short": "Enable",
+      "title": "Turn it on for {{rollout}}%",
+      "body": "A setting in the flag service enables the feature for {{rollout}}% of users. No deploy, no restart.",
+      "changed": "Feature on for {{rollout}}%"
+    },
+    "watchBad": {
+      "short": "Alarm",
+      "title": "The feature misbehaves",
+      "body": "{{errors}}% of requests now fail. Only users who have the flag on are affected.",
+      "changed": "Errors: {{errors}}%"
+    },
+    "watchOk": {
+      "short": "Watch",
+      "title": "Everything looks fine",
+      "body": "Errors and speed stay normal for the users who have the feature.",
+      "changed": "Errors: 0%"
+    },
+    "flip": {
+      "short": "Flip",
+      "title": "Switch the flag off",
+      "body": "One click turns the feature off for everyone in about a second. There is no rollback and no new deploy.",
+      "changed": "Undo time: 1 s"
+    },
+    "compare": {
+      "short": "Compare",
+      "title": "Why this is powerful",
+      "body": "Rolling back a release took minutes in the last lesson. Flipping a flag takes seconds, and the code stays deployed.",
+      "changed": "Deploys needed to undo: 0"
+    },
+    "everyone": {
+      "short": "Everyone",
+      "title": "Raise it to 100%",
+      "body": "With no problems, the flag is raised step by step until every user has the feature.",
+      "changed": "Feature on for 100%"
+    },
+    "cleanup": {
+      "short": "Clean up",
+      "title": "Remove the flag later",
+      "body": "Once the feature is stable, delete the flag and the old code path so the code stays simple.",
+      "changed": "Tidy up soon"
+    }
+  }
+}

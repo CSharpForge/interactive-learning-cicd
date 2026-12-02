@@ -1,0 +1,60 @@
+{
+  "title": "Cache the slow parts",
+  "body": "Downloading and compiling the same things on every run wastes minutes. A cache keeps the results for next time.",
+  "notice": "Switch the cache off and compare the second run: it costs as much as the first.",
+  "controls": {
+    "cacheOn": {
+      "label": "Use a cache"
+    }
+  },
+  "steps": {
+    "first": {
+      "short": "First",
+      "title": "The first run is always cold",
+      "body": "The cache is empty, so nothing can be reused yet.",
+      "changed": "Cache: empty"
+    },
+    "cold": {
+      "short": "Build",
+      "title": "Everything is built from scratch",
+      "body": "With nothing to reuse, the build downloads and compiles everything: {{cold}} seconds.",
+      "changed": "Build: {{cold}} s (cache miss)"
+    },
+    "save": {
+      "short": "Save",
+      "title": "The result is saved",
+      "body": "When the build finishes, the pipeline stores its slow parts in the cache for next time. With caching off, nothing is kept.",
+      "changed": "Run 1: {{run1}} s"
+    },
+    "second": {
+      "short": "Again",
+      "title": "A second commit arrives",
+      "body": "A small change is pushed. Almost all of the code is the same as before.",
+      "changed": "Commit a1b2c3 is waiting"
+    },
+    "lookup": {
+      "short": "Lookup",
+      "title": "The pipeline checks the cache",
+      "body": "Before building, the pipeline asks the cache for work it can reuse. With the cache on it finds some; with the cache off this step is skipped.",
+      "changed": "Cache lookup done"
+    },
+    "warm": {
+      "short": "Build",
+      "title": "The build reuses what it can",
+      "body": "On a hit only the changed parts are rebuilt (about {{warm}} s). Without a cache everything is rebuilt ({{cold}} s).",
+      "changed": "Building…"
+    },
+    "done": {
+      "short": "Done",
+      "title": "The second run finishes",
+      "body": "This run took {{run2}} seconds compared with {{run1}} for the first, so it saved {{saved}} seconds.",
+      "changed": "Run 2: {{run2}} s"
+    },
+    "repeat": {
+      "short": "Repeat",
+      "title": "Savings add up",
+      "body": "With {{commits}} commits a day, that is {{perDay}} minutes of waiting you no longer pay for.",
+      "changed": "Saved per day: {{perDay}} min"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "title": "Rolling deploy",
+  "body": "Update servers a few at a time so the site never goes down. Pick the batch size and see the trade-off.",
+  "notice": "Bigger batches finish sooner but leave less capacity while servers are being swapped.",
+  "controls": {
+    "batch": {
+      "label": "Servers updated at once",
+      "options": {
+        "1": "1 server",
+        "2": "2 servers"
+      }
+    },
+    "bug": {
+      "label": "The new version has a bug"
+    }
+  },
+  "steps": {
+    "start": {
+      "short": "Start",
+      "title": "Four servers run v1",
+      "body": "The load balancer shares the traffic between four servers, each handling a quarter of the users.",
+      "changed": "All 4 servers on v1"
+    },
+    "drain": {
+      "short": "Drain",
+      "title": "Take servers out of rotation",
+      "body": "Batch {{n}} of {{batches}} stops receiving new users. The others carry the traffic, so capacity drops to {{capacity}}%.",
+      "changed": "Capacity: {{capacity}}%"
+    },
+    "back": {
+      "short": "Update",
+      "title": "Update and put back",
+      "body": "The drained servers get v2 and rejoin. {{updated}} of 4 servers now run the new version.",
+      "changed": "On v2: {{updated}} of 4"
+    },
+    "spot": {
+      "short": "Alarm",
+      "title": "Errors appear",
+      "body": "Monitoring shows {{errors}}% of requests failing. Only the updated servers are bad, so most users are still fine.",
+      "changed": "Errors: {{errors}}%"
+    },
+    "halt": {
+      "short": "Halt",
+      "title": "The rollout stops",
+      "body": "The pipeline stops before touching the remaining servers. The bug only reaches the users who land on updated servers.",
+      "changed": "{{left}} servers still on v1"
+    },
+    "revert": {
+      "short": "Revert",
+      "title": "Put the old version back",
+      "body": "The updated servers go back to v1. Because the rest never changed, recovery is quick.",
+      "changed": "Errors: 0%"
+    },
+    "done": {
+      "short": "Done",
+      "title": "All servers are updated",
+      "body": "Every server runs v2, and users never saw any downtime.",
+      "changed": "On v2: 4 of 4 · downtime 0 s"
+    }
+  }
+}

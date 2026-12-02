@@ -16,12 +16,21 @@ function saved(): Theme | null {
   }
 }
 
+/** Keep the browser's address-bar colour in step with a theme the learner chose by hand. */
+function syncThemeColor(theme: Theme) {
+  const colour = theme === 'dark' ? '#191d3d' : '#ffffff'
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', colour))
+}
+
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(() => saved() ?? systemTheme())
 
   useEffect(() => {
     // Only pin the theme once the learner chooses one; until then follow the system.
-    if (saved()) document.documentElement.dataset.theme = theme
+    if (saved()) {
+      document.documentElement.dataset.theme = theme
+      syncThemeColor(theme)
+    }
   }, [theme])
 
   const toggle = useCallback(() => {

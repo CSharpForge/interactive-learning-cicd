@@ -21,8 +21,12 @@
 @keyframes glow { 50% { opacity: 0.6; } }
 .iso__icon { color: var(--iso-stroke); }
 .iso[data-status='fail'] .iso__icon { color: #fff; }
+.iso__chip rect { fill: var(--paper-2); stroke: var(--ink); stroke-width: 1.5; }
+.iso__chip text { fill: var(--ink-2); font: 600 13px var(--mono); }
+.cube__t { fill: var(--butter-t); } .cube__l { fill: var(--butter-l); } .cube__r { fill: var(--butter-r); }
+.cube__t, .cube__l, .cube__r { stroke: var(--iso-stroke); stroke-width: 1.6; stroke-linejoin: round; }
 .iso__label rect { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
-.iso__label text { fill: var(--ink); font: 700 12.5px var(--font); }
+.iso__label text { fill: var(--ink); font: 700 14px var(--font); }
 
 .badge circle:first-child { stroke: var(--ink); stroke-width: 2; }
 .badge--ok circle:first-child { fill: var(--ok); }
@@ -40,8 +44,16 @@
 .packet__dot { fill: var(--accent); stroke: var(--ink); stroke-width: 2.2; }
 .packet__mark { stroke: #fff; stroke-width: 2.4; stroke-linecap: round; }
 .packet__chip { fill: var(--ink); }
-.packet__text { fill: var(--paper); font: 700 12px var(--mono); }
+.packet__text { fill: var(--paper); font: 700 13px var(--mono); }
 
 @media (prefers-reduced-motion: reduce) {
   .lane--lit .lane__dash, .iso__pulse, .badge .dot { animation: none; }
+}
+
+/* On phones let the scene use the card's padding so its labels stay readable. */
+@media (max-width: 420px) {
+  .iso-scene { width: calc(100% + 1.2rem); max-width: none; margin-inline: -0.6rem; }
+}
+@media (min-width: 640px) and (orientation: landscape) and (max-height: 520px) {
+  .iso-scene { max-height: none; }
 }

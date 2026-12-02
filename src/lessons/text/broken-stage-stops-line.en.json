@@ -1,0 +1,16 @@
+{
+  "title": "A broken stage stops the line",
+  "body": "Choose which stage fails and watch the pipeline protect production from the broken commit.",
+  "notice": "After a failure the later tiles stay empty and production is never touched. That is the whole point of the line.",
+  "controls": {
+    "failAt": {
+      "label": "Which stage fails?",
+      "options": {
+        "none": "None — everything passes",
+        "build": "Build",
+        "test": "Tests",
+        "deploy": "Deploy"
+      }
+    }
+  }
+}

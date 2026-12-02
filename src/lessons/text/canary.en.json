@@ -1,0 +1,63 @@
+{
+  "title": "Canary release",
+  "body": "Send the new version to a small share of users first. If it is healthy, widen it step by step.",
+  "notice": "A smaller canary hurts fewer users when something is wrong, but needs more time to prove the release is safe.",
+  "controls": {
+    "canary": {
+      "label": "Traffic to the canary"
+    },
+    "bug": {
+      "label": "The new version has a bug"
+    }
+  },
+  "steps": {
+    "start": {
+      "short": "Start",
+      "title": "Everyone is on v1",
+      "body": "Four servers run v1, and each handles a quarter of the users.",
+      "changed": "All traffic on v1"
+    },
+    "deploy": {
+      "short": "Canary",
+      "title": "Deploy v2 to one server",
+      "body": "Only one server gets the new version, and it gets no users yet. The others carry all the traffic.",
+      "changed": "1 server on v2"
+    },
+    "shift": {
+      "short": "Shift",
+      "title": "Send {{pct}}% of users to it",
+      "body": "The load balancer sends {{pct}}% of requests to the canary and the rest to the old servers.",
+      "changed": "Canary traffic: {{pct}}%"
+    },
+    "watchBad": {
+      "short": "Alarm",
+      "title": "The canary has a bug",
+      "body": "{{errors}}% of all requests fail ({{rate}}% of the canary's own). Only the users sent to the canary are affected.",
+      "changed": "Errors: {{errors}}%"
+    },
+    "watchOk": {
+      "short": "Watch",
+      "title": "The canary looks healthy",
+      "body": "Errors and speed match the old servers, so there is no sign of trouble.",
+      "changed": "Errors: 0%"
+    },
+    "abort": {
+      "short": "Abort",
+      "title": "Pull the canary back",
+      "body": "All traffic returns to v1 within seconds. The damage is limited to the {{errors}}% of users who hit the canary while it ran.",
+      "changed": "Users hurt: {{errors}}%"
+    },
+    "widen": {
+      "short": "Widen",
+      "title": "Widen to half of the servers",
+      "body": "With no problems, the release spreads to two servers, so half of the users get v2.",
+      "changed": "On v2: 2 of 4"
+    },
+    "full": {
+      "short": "Full",
+      "title": "Everyone is on v2",
+      "body": "The remaining servers update and the release is complete.",
+      "changed": "On v2: 4 of 4"
+    }
+  }
+}

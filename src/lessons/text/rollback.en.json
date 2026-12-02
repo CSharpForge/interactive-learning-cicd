@@ -1,0 +1,70 @@
+{
+  "title": "Roll back or fix forward",
+  "body": "A bad release is live. Compare going back to the last good version with writing a fix.",
+  "notice": "Rolling back restores service in minutes because the old version is already built and tested.",
+  "controls": {
+    "strategy": {
+      "label": "Your plan",
+      "options": {
+        "rollback": "Roll back",
+        "fixforward": "Fix forward"
+      }
+    }
+  },
+  "steps": {
+    "stable": {
+      "short": "Stable",
+      "title": "Version 1 is healthy",
+      "body": "Users are happy. The previous release stays available as a ready-to-run artifact.",
+      "changed": "Errors: 0%"
+    },
+    "release": {
+      "short": "Release",
+      "title": "Version 2 is released",
+      "body": "A new version goes out to all servers.",
+      "changed": "All servers on v2"
+    },
+    "errors": {
+      "short": "Errors",
+      "title": "Errors spike",
+      "body": "Within minutes {{errors}}% of requests fail and a monitoring alert fires.",
+      "changed": "Errors: {{errors}}% · 3 min"
+    },
+    "decide": {
+      "short": "Decide",
+      "title": "Choose a plan",
+      "body": "The team has two options: restore the last good version, or find the bug and ship a fix. Pick one with the control below the scene.",
+      "changed": "Minutes since the first error: 5"
+    },
+    "rollback": {
+      "short": "Roll back",
+      "title": "Redeploy version 1",
+      "body": "The pipeline redeploys the previous artifact. It already passed every test, so there is nothing to rebuild.",
+      "changed": "Restoring v1…"
+    },
+    "recoveredFast": {
+      "short": "Recovered",
+      "title": "Back to normal in 7 minutes",
+      "body": "Errors drop to zero. The team can now hunt for the bug without users waiting.",
+      "changed": "Recovered after 7 min"
+    },
+    "fix": {
+      "short": "Fix",
+      "title": "Find and fix the bug",
+      "body": "Engineers read logs, reproduce the bug and write a fix. All the while, users keep seeing errors.",
+      "changed": "20 min and counting"
+    },
+    "pipeline": {
+      "short": "Pipeline",
+      "title": "Run the fix through the pipeline",
+      "body": "The fix still has to be built, tested and deployed, and that takes time too.",
+      "changed": "30 min and counting"
+    },
+    "recoveredSlow": {
+      "short": "Recovered",
+      "title": "Back to normal in 32 minutes",
+      "body": "The fix works, but users lived with errors for 32 minutes instead of 7.",
+      "changed": "Recovered after 32 min"
+    }
+  }
+}

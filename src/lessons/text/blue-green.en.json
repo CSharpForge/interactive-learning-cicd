@@ -1,0 +1,60 @@
+{
+  "title": "Blue/green deploy",
+  "body": "Run two identical environments. Release to the idle one, test it, then flip all traffic at once.",
+  "notice": "The flip is instant, and so is the way back: the old environment stays untouched until you are sure.",
+  "controls": {
+    "bug": {
+      "label": "The new version has a bug"
+    }
+  },
+  "steps": {
+    "live": {
+      "short": "Live",
+      "title": "Blue serves everyone",
+      "body": "Blue is the live environment, running v1. Green is an identical copy sitting idle.",
+      "changed": "Traffic on blue: 100%"
+    },
+    "buildGreen": {
+      "short": "Green",
+      "title": "Release to green",
+      "body": "The new version is installed on green while users keep using blue, so nobody can notice.",
+      "changed": "Installing v2 on green…"
+    },
+    "testGreen": {
+      "short": "Test",
+      "title": "Test green with no users",
+      "body": "Checks run against green using test traffic. It looks healthy, and it has not served a single real user yet.",
+      "changed": "Green: tests pass"
+    },
+    "switch": {
+      "short": "Flip",
+      "title": "Flip the load balancer",
+      "body": "One change in the load balancer sends all traffic to green. Blue is left exactly as it was, on standby.",
+      "changed": "Traffic on green: 100%"
+    },
+    "watch": {
+      "short": "Watch",
+      "title": "Green runs fine",
+      "body": "Error rates stay flat, so green becomes the new live environment.",
+      "changed": "Errors: 0%"
+    },
+    "keep": {
+      "short": "Keep",
+      "title": "Blue stays as an undo button",
+      "body": "Blue keeps v1 for a while, so undoing the release is one flip away.",
+      "changed": "Undo time: 1 s"
+    },
+    "spot": {
+      "short": "Alarm",
+      "title": "Green has a bug",
+      "body": "Real traffic finds a problem the tests missed: {{errors}}% of requests fail.",
+      "changed": "Errors: {{errors}}%"
+    },
+    "rollback": {
+      "short": "Undo",
+      "title": "Flip back",
+      "body": "The load balancer points at blue again. Users recover in about a second, and nothing had to be rebuilt.",
+      "changed": "Undo time: 1 s"
+    }
+  }
+}

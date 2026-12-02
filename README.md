@@ -1,8 +1,9 @@
 # CI/CD, interactive
 
-Short, visual lessons that teach how CI/CD pipelines work. Step through the story of a
-commit on an isometric map, watch the Build, Tests and Deploy tiles fill in, and break a
-stage on purpose to see how the pipeline protects production.
+Twelve short, visual lessons that teach how CI/CD pipelines work, in English and Arabic.
+Step through each story on an isometric map, change a setting (runners, cache, coverage bar,
+canary traffic, feature flags...) and watch the metrics react. A final sandbox lets you build
+your own pipeline and see which bugs it catches.
 
 Live: https://cicd.visualizedalgorithms.org
 
@@ -10,6 +11,7 @@ Live: https://cicd.visualizedalgorithms.org
 
 React, TypeScript and Vite. Hash routing, so the static build works on any host.
 Tests with Vitest, linting with ESLint, translations with i18next.
+Lessons are data: a story generator plus a text file per language (`src/lessons`).
 
 ## Develop
 

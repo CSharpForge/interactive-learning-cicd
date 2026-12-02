@@ -1,0 +1,6 @@
+{
+  "title": "How a commit travels",
+  "body": "Follow one commit from your laptop to production, one stage at a time, and see where the minutes go.",
+  "notice": "Watch the Build, Tests and Deploy tiles above the map. Each one fills in only after its stage has passed.",
+  "controls": {}
+}

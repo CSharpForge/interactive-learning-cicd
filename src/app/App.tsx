@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { LANGUAGES, setLanguage } from '../i18n'
 import { chapters, lessons, TOPIC } from '../lessons'
-import { PipelineLesson } from '../visuals/PipelineLesson'
+import { StoryLesson } from '../story/StoryLesson'
+import { Home } from './Home'
 import { useProgress } from './progress'
 import { lessonHref, useHashRoute } from './router'
 import { useTheme } from './theme'
@@ -17,18 +19,25 @@ function Logo() {
 }
 
 export function App() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const route = useHashRoute()
   const { progress, visit, complete } = useProgress()
   const { theme, toggle } = useTheme()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [query, setQuery] = useState('')
 
-  const lesson = route.lesson === null ? lessons[Math.min(progress.last, lessons.length) - 1] : lessons[route.lesson - 1]
+  const lesson = route.lesson === null ? undefined : lessons[route.lesson - 1]
+  const isHome = route.lesson === null
 
   useEffect(() => {
     if (lesson) visit(lesson.number)
     window.scrollTo(0, 0)
   }, [lesson, visit])
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('menu-open', menuOpen)
+    return () => document.documentElement.classList.remove('menu-open')
+  }, [menuOpen])
 
   useEffect(() => {
     if (!menuOpen) return
@@ -37,18 +46,35 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [menuOpen])
 
+  const q = query.trim().toLowerCase()
+  const visible = useMemo(
+    () => lessons.filter((l) => !q || `${t(`lessons.${l.id}.title`)} ${t(`lessons.${l.id}.body`)}`.toLowerCase().includes(q)),
+    // i18n.language is a dependency so results follow the chosen language
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [q, t, i18n.language],
+  )
+
   const next = lesson ? lessons[lesson.number] : undefined
   const chapterNumber = lesson ? chapters.findIndex((c) => c.id === lesson.chapterId) + 1 : 0
+  const done = progress.completed.length
 
   return (
     <>
       <header className="topbar">
         <button className="btn" onClick={() => setMenuOpen(true)} aria-expanded={menuOpen} aria-controls="lesson-drawer">
-          ☰ <span>{t('nav.lessons')}</span>
+          <span aria-hidden="true">☰</span> <span className="topbar__menu-text">{t('nav.lessons')}</span>
         </button>
         <h1 className="brand">
-          <Logo /> {t('app.title')} <small>{t('app.badge')}</small>
+          <a href="#/" className="brand__link"><Logo /> <span className="brand__text">{t('app.title')}</span></a> <small>{t('app.badge')}</small>
         </h1>
+        <label className="lang">
+          <span className="sr-only">{t('lang.label')}</span>
+          <select value={i18n.language} onChange={(e) => setLanguage(e.target.value)}>
+            {LANGUAGES.map((l) => (
+              <option key={l.code} value={l.code}>{l.name}</option>
+            ))}
+          </select>
+        </label>
         <button className="btn btn--icon" onClick={toggle} aria-label={theme === 'dark' ? t('theme.toLight') : t('theme.toDark')}>
           <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
         </button>
@@ -60,42 +86,50 @@ export function App() {
           <span>{t('nav.lessons')}</span>
           <button className="btn btn--icon" onClick={() => setMenuOpen(false)} aria-label={t('nav.close')}>✕</button>
         </div>
-        {chapters.map((c, ci) => (
-          <div className="chapter" key={c.id}>
-            <h3 className="eyebrow">{t('nav.chapterLabel', { n: String(ci + 1).padStart(2, '0'), title: t(`chapters.${c.id}.title`) })}</h3>
-            <ul className="lesson-list">
-              {lessons.filter((l) => l.chapterId === c.id).map((l) => (
-                <li key={l.id}>
-                  <a className="lesson-link" href={lessonHref(TOPIC, l.number)} onClick={() => setMenuOpen(false)} aria-current={lesson?.id === l.id ? 'page' : undefined}>
-                    <span className="lesson-link__num">{l.number}</span>
-                    <span>{t(`lessons.${l.id}.title`)}</span>
-                    {progress.completed.includes(l.number) && <span className="lesson-link__done" role="img" aria-label={t('nav.done')}>✓</span>}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        <div className="drawer__progress">
+          <div className="bar-track"><div className="bar-fill" style={{ width: `${Math.round((done / lessons.length) * 100)}%` }} /></div>
+          <span className="eyebrow">{t('home.progress', { done, total: lessons.length })}</span>
+        </div>
+        <a className="btn drawer__home" href="#/" onClick={() => setMenuOpen(false)}>{t('nav.overview')}</a>
+        <input className="search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('nav.search')} aria-label={t('nav.search')} />
+        {chapters.map((c, ci) => {
+          const list = visible.filter((l) => l.chapterId === c.id)
+          if (list.length === 0) return null
+          return (
+            <div className="chapter" key={c.id}>
+              <h3 className="eyebrow">{t('nav.chapterLabel', { n: String(ci + 1).padStart(2, '0'), title: t(`chapters.${c.id}.title`) })}</h3>
+              <ul className="lesson-list">
+                {list.map((l) => (
+                  <li key={l.id}>
+                    <a className="lesson-link" href={lessonHref(TOPIC, l.number)} onClick={() => setMenuOpen(false)} aria-current={lesson?.id === l.id ? 'page' : undefined}>
+                      <span className="lesson-link__num">{l.number}</span>
+                      <span>{t(`lessons.${l.id}.title`)}</span>
+                      {progress.completed.includes(l.number) && <span className="lesson-link__done" role="img" aria-label={t('nav.done')}>✓</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        })}
+        {visible.length === 0 && <p className="drawer__empty">{t('nav.noResults')}</p>}
       </nav>
 
       <main className="page">
-        {lesson ? (
-          <PipelineLesson
+        {isHome ? (
+          <Home progress={progress} />
+        ) : lesson ? (
+          <StoryLesson
             key={lesson.id}
-            lessonId={lesson.id}
-            number={lesson.number}
+            lesson={lesson}
             total={lessons.length}
             chapterNumber={chapterNumber}
-            chapterId={lesson.chapterId}
-            minutes={lesson.minutes}
-            allowBreak={lesson.visual.allowBreak}
-            initialFailAt={lesson.visual.initialFailAt}
             next={next ? { href: lessonHref(TOPIC, next.number), id: next.id } : null}
             complete={complete}
           />
         ) : (
           <p>
-            {t('lesson.notFound')} <a href={lessonHref(TOPIC, 1)}>{t('lesson.goFirst')}</a>
+            {t('lesson.notFound')} <a href="#/">{t('lesson.goHome')}</a>
           </p>
         )}
       </main>

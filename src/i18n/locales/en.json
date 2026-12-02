@@ -1,14 +1,42 @@
 {
-  "app": { "title": "CI/CD", "badge": "Interactive" },
-  "nav": { "lessons": "Lessons", "close": "Close", "done": "Completed", "chapterLabel": "{{n}}. {{title}}", "lessonOf": "Lesson {{n}} of {{total}}" },
-  "theme": { "toDark": "Switch to dark theme", "toLight": "Switch to light theme" },
+  "app": {
+    "title": "CI/CD",
+    "badge": "Interactive"
+  },
+  "nav": {
+    "lessons": "Lessons",
+    "close": "Close",
+    "done": "Completed",
+    "chapterLabel": "{{n}}. {{title}}",
+    "chapterNumber": "Chapter {{n}}",
+    "lessonOf": "Lesson {{n}} of {{total}}",
+    "overview": "Course overview",
+    "search": "Search lessons",
+    "noResults": "No lesson matches your search."
+  },
+  "lang": {
+    "label": "Language"
+  },
+  "home": {
+    "eyebrow": "Interactive course",
+    "title": "How CI/CD really works",
+    "sub": "Twelve short, visual lessons. Step through each story on an isometric map, change a setting, and watch what happens.",
+    "start": "Start with lesson 1",
+    "continue": "Continue: {{title}}",
+    "progress": "{{done}} of {{total}} lessons completed",
+    "chapterProgress": "{{done}} of {{total}} done"
+  },
+  "theme": {
+    "toDark": "Switch to dark theme",
+    "toLight": "Switch to light theme"
+  },
   "lesson": {
     "minutes": "{{n}} min",
     "level": "Beginner",
     "steps": "{{n}} steps",
     "notice": "Notice",
     "notFound": "That lesson doesn't exist.",
-    "goFirst": "Go to lesson 1"
+    "goHome": "Back to the course overview"
   },
   "controls": {
     "play": "Play",
@@ -18,26 +46,142 @@
     "next": "Next: {{title}}",
     "nextLesson": "Next lesson: {{title}}",
     "finished": "That's all for now",
-    "failLabel": "Which stage fails?",
-    "failNone": "None — everything passes"
+    "on": "On",
+    "off": "Off"
   },
-  "stepper": { "heading": "In this lesson", "position": "Step {{n}} of {{total}}", "whatChanged": "What changed", "stepLabel": "Step {{n}}: {{title}}" },
-  "scene": { "alt": "Isometric map of a CI/CD pipeline: your laptop, the repository, build, tests and production, with a commit marker showing where the commit is." },
-  "metrics": { "build": "Build", "test": "Tests", "deploy": "Deploy", "total": "Total", "seconds": "{{n}} s", "none": "—" },
-  "legend": { "running": "running", "ok": "passed", "fail": "failed", "skipped": "skipped" },
-  "tags": { "trigger": "Trigger", "build": "Build", "test": "Test", "deploy": "Deploy", "problem": "Problem" },
-  "nodes": { "dev": "Your laptop", "repo": "Repository", "build": "Build", "test": "Tests", "deploy": "Production" },
-  "chapters": { "basics": { "title": "Pipeline basics" } },
-  "lessons": {
-    "how-a-commit-travels": {
-      "title": "How a commit travels",
-      "body": "Follow one commit from your laptop to production, one stage at a time, and see where the minutes go.",
-      "notice": "Watch the Build, Tests and Deploy tiles above the map. Each one fills in only after its stage has passed."
+  "stepper": {
+    "heading": "In this lesson",
+    "position": "Step {{n}} of {{total}}",
+    "whatChanged": "What changed",
+    "stepLabel": "Step {{n}}: {{title}}"
+  },
+  "scene": {
+    "route": "Isometric map of a pipeline: each block is a stage, and a commit marker shows where the commit is.",
+    "fleet": "Isometric map of a load balancer in front of servers, with lanes showing where traffic goes."
+  },
+  "metrics": {
+    "build": "Build",
+    "test": "Tests",
+    "deploy": "Deploy",
+    "total": "Total",
+    "lint": "Lint",
+    "staging": "Staging",
+    "coverage": "Coverage",
+    "suites": "Suites",
+    "wall": "Wall time",
+    "machine": "Machine time",
+    "speedup": "Speed-up",
+    "run1": "Run 1",
+    "run2": "Run 2",
+    "saved": "Saved",
+    "hitrate": "Cache hits",
+    "updated": "On new version",
+    "capacity": "Capacity",
+    "errors": "Errors",
+    "downtime": "Downtime",
+    "onGreen": "Traffic on green",
+    "undo": "Undo time",
+    "canary": "Traffic to v2",
+    "affected": "Users hurt",
+    "onV2": "Servers on v2",
+    "bad": "Bad servers",
+    "elapsed": "Time so far",
+    "rollout": "Feature on for",
+    "deploys": "Deploys",
+    "time": "Pipeline time",
+    "stages": "Checks",
+    "shipped": "Bugs shipped"
+  },
+  "units": {
+    "none": "—",
+    "count": "{{n}}",
+    "s": "{{n}} s",
+    "min": "{{n}} min",
+    "pct": "{{n}}%",
+    "x": "{{n}}×"
+  },
+  "legend": {
+    "running": "running",
+    "ok": "passed",
+    "fail": "failed",
+    "skipped": "skipped"
+  },
+  "tags": {
+    "trigger": "Trigger",
+    "build": "Build",
+    "test": "Test",
+    "deploy": "Deploy",
+    "problem": "Problem",
+    "idea": "Idea",
+    "result": "Result"
+  },
+  "nodes": {
+    "dev": "Your laptop",
+    "repo": "Repository",
+    "cache": "Cache",
+    "lint": "Lint",
+    "build": "Build",
+    "test": "Tests",
+    "gate": "Coverage gate",
+    "scan": "Security scan",
+    "staging": "Staging",
+    "deploy": "Production",
+    "lb": "Load balancer",
+    "queue": "Test queue",
+    "r1": "Runner 1",
+    "r2": "Runner 2",
+    "r3": "Runner 3",
+    "r4": "Runner 4",
+    "srv1": "Server 1",
+    "srv2": "Server 2",
+    "srv3": "Server 3",
+    "srv4": "Server 4",
+    "blue1": "Blue 1",
+    "blue2": "Blue 2",
+    "green1": "Green 1",
+    "green2": "Green 2"
+  },
+  "chips": {
+    "copyOfProd": "prod copy",
+    "bugFound": "bug found",
+    "looksGood": "looks good",
+    "idle": "idle",
+    "suites": "{{n}} suites",
+    "suitesTime": "{{n}} suites · {{s}} s",
+    "empty": "empty",
+    "miss": "miss",
+    "saved": "saved",
+    "off": "off",
+    "hit": "hit",
+    "skipped": "skipped",
+    "coverage": "{{n}}% vs {{bar}}%",
+    "serving": "v{{v}} · {{pct}}%",
+    "draining": "draining",
+    "installing": "installing…",
+    "testsPass": "tests ok",
+    "standby": "standby",
+    "fixing": "fixing",
+    "undoReady": "undo ready",
+    "restoring": "restoring v{{v}}",
+    "flagOn": "on · {{pct}}%",
+    "flagOff": "off"
+  },
+  "chapters": {
+    "basics": {
+      "title": "Pipeline basics",
+      "blurb": "What a pipeline is, what happens when a stage breaks, and why staging comes before production."
     },
-    "broken-stage-stops-line": {
-      "title": "A broken stage stops the line",
-      "body": "Choose which stage fails and watch the pipeline protect production from the broken commit.",
-      "notice": "After a failure the later tiles stay empty and production is never touched. That is the whole point of the line."
+    "speed": {
+      "title": "Speed and quality",
+      "blurb": "Make pipelines fast with parallel runners and caches, and keep quality up with gates."
+    },
+    "release": {
+      "title": "Safe releases",
+      "blurb": "Roll out new versions without downtime: rolling, blue/green and canary deploys."
+    },
+    "control": {
+      "title": "Staying in control",
+      "blurb": "Recover from bad releases, separate deploy from release with flags, and design your own pipeline."
     }
   },
   "steps": {
@@ -54,19 +198,64 @@
       "changed": "Pipeline run started"
     },
     "run": {
-      "build": { "short": "Build", "title": "Build the code", "body": "The pipeline compiles the code and packs it into one artifact, a single file the next stages can use.", "changed": "Building…" },
-      "test": { "short": "Test", "title": "Run the tests", "body": "Automated tests check that the new code works and that old features still do. They all run against the artifact from the build.", "changed": "Running the test suite…" },
-      "deploy": { "short": "Deploy", "title": "Deploy to production", "body": "The pipeline copies the tested artifact to the live servers.", "changed": "Releasing to production…" }
+      "build": {
+        "short": "Build",
+        "title": "Build the code",
+        "body": "The pipeline compiles the code and packs it into one artifact, a single file the next stages can use.",
+        "changed": "Building…"
+      },
+      "test": {
+        "short": "Test",
+        "title": "Run the tests",
+        "body": "Automated tests check that the new code works and that old features still do. They all run against the artifact from the build.",
+        "changed": "Running the test suite…"
+      },
+      "deploy": {
+        "short": "Deploy",
+        "title": "Deploy to production",
+        "body": "The pipeline copies the tested artifact to the live servers.",
+        "changed": "Releasing to production…"
+      }
     },
     "pass": {
-      "build": { "short": "Built", "title": "The build passes", "body": "The build produced an artifact in about {{seconds}} seconds. If this stage had failed, nothing after it would run.", "changed": "Build: {{seconds}} s" },
-      "test": { "short": "Passed", "title": "The tests pass", "body": "Every test passed in about {{seconds}} seconds, so this commit is safe to release.", "changed": "Tests: {{seconds}} s" },
-      "deploy": { "short": "Live", "title": "Your change is live", "body": "The deploy took {{seconds}} seconds. From push to production took {{total}} seconds in total, and nobody had to click anything.", "changed": "Deploy: {{seconds}} s" }
+      "build": {
+        "short": "Built",
+        "title": "The build passes",
+        "body": "The build produced an artifact in about {{seconds}} seconds. If this stage had failed, nothing after it would run.",
+        "changed": "Build: {{seconds}} s"
+      },
+      "test": {
+        "short": "Passed",
+        "title": "The tests pass",
+        "body": "Every test passed in about {{seconds}} seconds, so this commit is safe to release.",
+        "changed": "Tests: {{seconds}} s"
+      },
+      "deploy": {
+        "short": "Live",
+        "title": "Your change is live",
+        "body": "The deploy took {{seconds}} seconds. From push to production took {{total}} seconds in total, and nobody had to click anything.",
+        "changed": "Deploy: {{seconds}} s"
+      }
     },
     "fail": {
-      "build": { "short": "Failed", "title": "The build fails", "body": "The code does not compile. The pipeline stops right here and marks the commit as broken.", "changed": "Build failed after {{seconds}} s" },
-      "test": { "short": "Failed", "title": "A test fails", "body": "One test found a bug in the new code. The pipeline stops here, before the bug can reach any user.", "changed": "Tests failed after {{seconds}} s" },
-      "deploy": { "short": "Failed", "title": "The deploy fails", "body": "The release could not be copied to the servers. Production still runs the previous version, so users notice nothing.", "changed": "Deploy failed after {{seconds}} s" }
+      "build": {
+        "short": "Failed",
+        "title": "The build fails",
+        "body": "The code does not compile. The pipeline stops right here and marks the commit as broken.",
+        "changed": "Build failed after {{seconds}} s"
+      },
+      "test": {
+        "short": "Failed",
+        "title": "A test fails",
+        "body": "One test found a bug in the new code. The pipeline stops here, before the bug can reach any user.",
+        "changed": "Tests failed after {{seconds}} s"
+      },
+      "deploy": {
+        "short": "Failed",
+        "title": "The deploy fails",
+        "body": "The release could not be copied to the servers. Production still runs the previous version, so users notice nothing.",
+        "changed": "Deploy failed after {{seconds}} s"
+      }
     },
     "skip": {
       "short": "Skipped",

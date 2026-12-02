@@ -1,0 +1,113 @@
+{
+  "title": "Build your own pipeline",
+  "body": "Choose the checks, pick a bug, and see whether your pipeline catches it before users do.",
+  "notice": "Every check catches one kind of bug and costs time. Try to catch each bug with the fewest checks.",
+  "controls": {
+    "lint": {
+      "label": "Lint (style)"
+    },
+    "test": {
+      "label": "Tests (logic)"
+    },
+    "scan": {
+      "label": "Security scan"
+    },
+    "staging": {
+      "label": "Staging (real data)"
+    },
+    "bug": {
+      "label": "Bug in the commit",
+      "options": {
+        "none": "No bug",
+        "style": "Style problem",
+        "logic": "Logic error",
+        "security": "Security hole",
+        "data": "Real-data problem"
+      }
+    }
+  },
+  "steps": {
+    "push": {
+      "short": "Push",
+      "title": "Your commit enters the pipeline",
+      "body": "Bug in this commit: {{bug}}. It will pass through {{count}} checks before production.",
+      "changed": "Checks enabled: {{count}}"
+    },
+    "stage": {
+      "lint": {
+        "pass": {
+          "short": "Lint ok",
+          "title": "Lint passes",
+          "body": "Lint found nothing to complain about in about 10 seconds.",
+          "changed": "Lint: 10 s"
+        },
+        "fail": {
+          "short": "Lint fails",
+          "title": "Lint catches the bug",
+          "body": "Lint flags the style problem in 10 seconds, so the pipeline stops.",
+          "changed": "Lint failed"
+        }
+      },
+      "test": {
+        "pass": {
+          "short": "Tests ok",
+          "title": "The tests pass",
+          "body": "The tests passed in about 90 seconds.",
+          "changed": "Tests: 90 s"
+        },
+        "fail": {
+          "short": "Tests fail",
+          "title": "The tests catch the bug",
+          "body": "A failing test exposes the logic error, so the pipeline stops.",
+          "changed": "Tests failed"
+        }
+      },
+      "scan": {
+        "pass": {
+          "short": "Scan ok",
+          "title": "The scan passes",
+          "body": "The security scan found nothing in about 30 seconds.",
+          "changed": "Scan: 30 s"
+        },
+        "fail": {
+          "short": "Scan fails",
+          "title": "The scan finds the hole",
+          "body": "The security scan flags the vulnerability, so the pipeline stops.",
+          "changed": "Scan failed"
+        }
+      },
+      "staging": {
+        "pass": {
+          "short": "Staging ok",
+          "title": "Staging looks healthy",
+          "body": "The release behaves with real-looking data.",
+          "changed": "Staging: 30 s"
+        },
+        "fail": {
+          "short": "Staging fails",
+          "title": "Staging catches the bug",
+          "body": "Real-looking data exposes the problem, so the pipeline stops.",
+          "changed": "Staging failed"
+        }
+      }
+    },
+    "blocked": {
+      "short": "Blocked",
+      "title": "Nothing reaches production",
+      "body": "The pipeline stopped at the check that caught the bug. Production is unchanged and users are safe.",
+      "changed": "Bugs shipped: 0"
+    },
+    "live": {
+      "short": "Live",
+      "title": "Released",
+      "body": "The commit reached production.",
+      "changed": "Bugs shipped: 0"
+    },
+    "escaped": {
+      "short": "Escaped",
+      "title": "The bug reached users",
+      "body": "None of your checks looks for this kind of bug: {{bug}}. It shipped to users. Add the check that catches it.",
+      "changed": "Bugs shipped: 1"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "title": "Staging first, production second",
+  "body": "Staging is a copy of production where a release is tried out before real users see it. See what it catches that tests miss.",
+  "notice": "Switch the bug on and off: with the bug, the line stops at Staging and production never changes.",
+  "controls": {
+    "bug": {
+      "label": "Bug that only shows on real-looking data"
+    }
+  },
+  "steps": {
+    "push": {
+      "short": "Push",
+      "title": "You push a commit",
+      "body": "A change is on its way. Tests passed for similar changes before, but tests only check what someone thought to test.",
+      "changed": "Commit a1b2c3 is waiting"
+    },
+    "build": {
+      "short": "Build",
+      "title": "The build runs",
+      "body": "As before, the pipeline builds the code into one artifact.",
+      "changed": "Building…"
+    },
+    "tests": {
+      "short": "Tests",
+      "title": "The tests run",
+      "body": "The automated tests check the behaviour the team has written down.",
+      "changed": "Build: 40 s"
+    },
+    "staging": {
+      "short": "Staging",
+      "title": "Deploy to staging",
+      "body": "The same artifact goes to staging, a copy of production with production-like settings and data.",
+      "changed": "Tests: 90 s"
+    },
+    "bug": {
+      "short": "Bug!",
+      "title": "Staging catches a bug",
+      "body": "With real-looking data the new code crashes, something no test covered. The pipeline stops here.",
+      "changed": "Staging failed after 30 s"
+    },
+    "skip": {
+      "short": "Skipped",
+      "title": "Production is untouched",
+      "body": "Because staging failed, the deploy to production is skipped. Real users never saw the bug.",
+      "changed": "Production: unchanged"
+    },
+    "good": {
+      "short": "Healthy",
+      "title": "Staging looks healthy",
+      "body": "The release works with production-like data, so it is ready for the real thing.",
+      "changed": "Staging: 30 s"
+    },
+    "live": {
+      "short": "Live",
+      "title": "Release to production",
+      "body": "The very same artifact that passed staging goes live, with no rebuild in between.",
+      "changed": "Deploy: 20 s · total {{total}} s"
+    }
+  }
+}

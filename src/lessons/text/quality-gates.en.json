@@ -1,0 +1,60 @@
+{
+  "title": "Quality gates",
+  "body": "A gate blocks a commit unless it meets a rule, such as enough test coverage. Raise the bar and see who gets through.",
+  "notice": "Move the bar above 72% and the very same commit that passed before is stopped at the gate.",
+  "controls": {
+    "bar": {
+      "label": "Required test coverage"
+    }
+  },
+  "steps": {
+    "push": {
+      "short": "Push",
+      "title": "You push a commit",
+      "body": "The pipeline starts, with a few checks that can each say no.",
+      "changed": "Commit a1b2c3 is waiting"
+    },
+    "lint": {
+      "short": "Lint",
+      "title": "Lint checks the style",
+      "body": "Lint reads the code without running it and flags mistakes and messy style in about 10 seconds.",
+      "changed": "Lint: 10 s"
+    },
+    "tests": {
+      "short": "Tests",
+      "title": "The tests run",
+      "body": "The test suite runs and records how much of the code it actually exercised.",
+      "changed": "Tests: 90 s"
+    },
+    "coverage": {
+      "short": "Coverage",
+      "title": "The gate measures coverage",
+      "body": "The tests exercised {{coverage}}% of the code. The team's rule says at least {{bar}}%.",
+      "changed": "Coverage: {{coverage}}% (bar {{bar}}%)"
+    },
+    "fail": {
+      "short": "Blocked",
+      "title": "The gate says no",
+      "body": "{{coverage}}% is below the {{bar}}% bar, so this commit is blocked even though every test passed.",
+      "changed": "Gate failed"
+    },
+    "skip": {
+      "short": "Skipped",
+      "title": "Nothing is deployed",
+      "body": "The deploy is skipped until someone adds tests or lowers the bar.",
+      "changed": "Production: unchanged"
+    },
+    "pass": {
+      "short": "Passed",
+      "title": "The gate says yes",
+      "body": "{{coverage}}% is at or above the {{bar}}% bar, so the commit may continue.",
+      "changed": "Gate passed"
+    },
+    "live": {
+      "short": "Live",
+      "title": "Deployed",
+      "body": "The commit reaches production. Gates cost seconds, and they stop quality from drifting down.",
+      "changed": "Deploy: 20 s"
+    }
+  }
+}

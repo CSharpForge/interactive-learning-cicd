@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import '../i18n'
 import { App } from './App'
@@ -11,9 +11,24 @@ describe('App', () => {
   })
   afterEach(cleanup)
 
-  it('shows lesson 1 by default', () => {
+  it('shows the course overview by default', () => {
+    render(<App />)
+    expect(screen.getByRole('heading', { level: 2, name: 'How CI/CD really works' })).toBeTruthy()
+  })
+
+  it('shows lesson 1 from the hash', () => {
+    window.location.hash = '#/cicd/1'
     render(<App />)
     expect(screen.getByRole('heading', { level: 2, name: 'How a commit travels' })).toBeTruthy()
+  })
+
+  it('filters lessons with the search box', () => {
+    render(<App />)
+    const box = screen.getByRole('searchbox')
+    fireEvent.change(box, { target: { value: 'canary' } })
+    const menu = within(screen.getByRole('navigation', { hidden: true }))
+    expect(menu.getAllByRole('link', { hidden: true, name: /Canary release/ }).length).toBeGreaterThan(0)
+    expect(menu.queryByRole('link', { hidden: true, name: /Rolling deploy/ })).toBeNull()
   })
 
   it('shows the requested lesson from the hash', () => {
