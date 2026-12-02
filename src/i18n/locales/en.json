@@ -1,0 +1,78 @@
+{
+  "app": { "title": "CI/CD", "badge": "Interactive" },
+  "nav": { "lessons": "Lessons", "close": "Close", "done": "Completed", "chapterLabel": "{{n}}. {{title}}", "lessonOf": "Lesson {{n}} of {{total}}" },
+  "theme": { "toDark": "Switch to dark theme", "toLight": "Switch to light theme" },
+  "lesson": {
+    "minutes": "{{n}} min",
+    "level": "Beginner",
+    "steps": "{{n}} steps",
+    "notice": "Notice",
+    "notFound": "That lesson doesn't exist.",
+    "goFirst": "Go to lesson 1"
+  },
+  "controls": {
+    "play": "Play",
+    "pause": "Pause",
+    "reset": "Start over",
+    "back": "Back",
+    "next": "Next: {{title}}",
+    "nextLesson": "Next lesson: {{title}}",
+    "finished": "That's all for now",
+    "failLabel": "Which stage fails?",
+    "failNone": "None — everything passes"
+  },
+  "stepper": { "heading": "In this lesson", "position": "Step {{n}} of {{total}}", "whatChanged": "What changed", "stepLabel": "Step {{n}}: {{title}}" },
+  "scene": { "alt": "Isometric map of a CI/CD pipeline: your laptop, the repository, build, tests and production, with a commit marker showing where the commit is." },
+  "metrics": { "build": "Build", "test": "Tests", "deploy": "Deploy", "total": "Total", "seconds": "{{n}} s", "none": "—" },
+  "legend": { "running": "running", "ok": "passed", "fail": "failed", "skipped": "skipped" },
+  "tags": { "trigger": "Trigger", "build": "Build", "test": "Test", "deploy": "Deploy", "problem": "Problem" },
+  "nodes": { "dev": "Your laptop", "repo": "Repository", "build": "Build", "test": "Tests", "deploy": "Production" },
+  "chapters": { "basics": { "title": "Pipeline basics" } },
+  "lessons": {
+    "how-a-commit-travels": {
+      "title": "How a commit travels",
+      "body": "Follow one commit from your laptop to production, one stage at a time, and see where the minutes go.",
+      "notice": "Watch the Build, Tests and Deploy tiles above the map. Each one fills in only after its stage has passed."
+    },
+    "broken-stage-stops-line": {
+      "title": "A broken stage stops the line",
+      "body": "Choose which stage fails and watch the pipeline protect production from the broken commit.",
+      "notice": "After a failure the later tiles stay empty and production is never touched. That is the whole point of the line."
+    }
+  },
+  "steps": {
+    "push": {
+      "short": "Push",
+      "title": "You push a commit",
+      "body": "You finish a change and push it to the shared repository. Nothing has run yet. Without a pipeline, someone would now have to build, test and ship it by hand.",
+      "changed": "Commit a1b2c3 is waiting"
+    },
+    "trigger": {
+      "short": "Trigger",
+      "title": "The repository wakes the pipeline",
+      "body": "The repository tells the CI server there is a new commit. The pipeline starts by itself and runs the same stages in the same order every time.",
+      "changed": "Pipeline run started"
+    },
+    "run": {
+      "build": { "short": "Build", "title": "Build the code", "body": "The pipeline compiles the code and packs it into one artifact, a single file the next stages can use.", "changed": "Building…" },
+      "test": { "short": "Test", "title": "Run the tests", "body": "Automated tests check that the new code works and that old features still do. They all run against the artifact from the build.", "changed": "Running the test suite…" },
+      "deploy": { "short": "Deploy", "title": "Deploy to production", "body": "The pipeline copies the tested artifact to the live servers.", "changed": "Releasing to production…" }
+    },
+    "pass": {
+      "build": { "short": "Built", "title": "The build passes", "body": "The build produced an artifact in about {{seconds}} seconds. If this stage had failed, nothing after it would run.", "changed": "Build: {{seconds}} s" },
+      "test": { "short": "Passed", "title": "The tests pass", "body": "Every test passed in about {{seconds}} seconds, so this commit is safe to release.", "changed": "Tests: {{seconds}} s" },
+      "deploy": { "short": "Live", "title": "Your change is live", "body": "The deploy took {{seconds}} seconds. From push to production took {{total}} seconds in total, and nobody had to click anything.", "changed": "Deploy: {{seconds}} s" }
+    },
+    "fail": {
+      "build": { "short": "Failed", "title": "The build fails", "body": "The code does not compile. The pipeline stops right here and marks the commit as broken.", "changed": "Build failed after {{seconds}} s" },
+      "test": { "short": "Failed", "title": "A test fails", "body": "One test found a bug in the new code. The pipeline stops here, before the bug can reach any user.", "changed": "Tests failed after {{seconds}} s" },
+      "deploy": { "short": "Failed", "title": "The deploy fails", "body": "The release could not be copied to the servers. Production still runs the previous version, so users notice nothing.", "changed": "Deploy failed after {{seconds}} s" }
+    },
+    "skip": {
+      "short": "Skipped",
+      "title": "The rest is skipped",
+      "body": "Because {{stage}} failed, the later stages never start. Production keeps running the last good version, so users never see the broken code.",
+      "changed": "Production: unchanged"
+    }
+  }
+}
