@@ -32,7 +32,7 @@ window.mobileAudit = async function mobileAudit({ sizes, langs = ['en'], routes,
         await new Promise((r) => (frame.onload = r))
         await sleep(450)
         const win = frame.contentWindow, doc = frame.contentDocument
-        for (const stepCount of route.startsWith('#/cicd/') ? steps : [0]) {
+        for (const stepCount of /^#\/[\w-]+\/\d+/.test(route) ? steps : [0]) {
           for (let i = 0; i < stepCount; i++) doc.querySelector('.bar .btn--cta')?.click()
           await sleep(120)
           const where = `${w}x${h} ${lang} ${route} step+${stepCount}`
