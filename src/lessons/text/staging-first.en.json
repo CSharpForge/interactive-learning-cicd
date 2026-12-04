@@ -56,5 +56,23 @@
       "body": "The very same artifact that passed staging goes live, with no rebuild in between.",
       "changed": "Deploy: 20 s · total {{total}} s"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Staging only helps if it resembles production",
+      "body": "Differences in configuration, data volume or dependencies are why a release can pass staging and still fail live. Build staging from the same scripts as production so they stay alike."
+    },
+    "b": {
+      "title": "Promote the same build",
+      "body": "The artifact you tested in staging should be the exact one you deploy. Rebuilding for production means shipping something nobody tested."
+    }
+  },
+  "quiz": {
+    "q": "Why deploy to staging before production?",
+    "a": "To make production faster",
+    "b": "To catch problems on a copy before real users see them",
+    "c": "Because production cannot run tests",
+    "answer": "b",
+    "why": "Staging is a rehearsal on a production-like copy. A bug found there costs nothing; the same bug found live costs users."
   }
 }

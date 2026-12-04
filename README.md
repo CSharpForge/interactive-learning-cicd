@@ -1,6 +1,6 @@
 # CI/CD, interactive
 
-Twelve short, visual lessons that teach how CI/CD pipelines work, in English and Arabic.
+Sixteen short, visual lessons that teach how CI/CD pipelines work, in English and Arabic.
 Step through each story on an isometric map, change a setting (runners, cache, coverage bar,
 canary traffic, feature flags...) and watch the metrics react. A final sandbox lets you build
 your own pipeline and see which bugs it catches.

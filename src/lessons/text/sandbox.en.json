@@ -109,5 +109,23 @@
       "body": "None of your checks looks for this kind of bug: {{bug}}. It shipped to users. Add the check that catches it.",
       "changed": "Bugs shipped: 1"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Every check has a blind spot",
+      "body": "Lint cannot see logic errors, tests cannot see problems that only appear with real data, and a scan only knows patterns it has been taught. Layered checks cover each other's gaps."
+    },
+    "b": {
+      "title": "Cheap checks first",
+      "body": "Quick narrow checks run early and slow broad ones later, so most mistakes are caught for a few seconds of cost. The OWASP CI/CD risks list also reminds you the pipeline itself must be secured."
+    }
+  },
+  "quiz": {
+    "q": "A commit contains a security hole. Which single check in this sandbox would catch it?",
+    "a": "Lint",
+    "b": "Tests",
+    "c": "The security scan",
+    "answer": "c",
+    "why": "Each check catches one kind of bug. The scan is built to find known vulnerability patterns that lint and unit tests do not look for."
   }
 }

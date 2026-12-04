@@ -1,0 +1,82 @@
+{
+  "title": "Change the database without downtime",
+  "body": "Renaming a column sounds small, but old and new app versions run side by side during a deploy. Compare a one-step change with expand and contract.",
+  "notice": "Expand and contract takes more releases, but at every step both app versions work and you can go back.",
+  "controls": {
+    "style": {
+      "label": "How you change the schema",
+      "options": {
+        "onestep": "Rename in one step",
+        "expand": "Expand and contract"
+      }
+    }
+  },
+  "steps": {
+    "plan": {
+      "short": "Plan",
+      "title": "Rename a column",
+      "body": "The app stores each customer in a column called name. You want it to be called full_name. During any deploy, old and new app servers run at the same time.",
+      "changed": "Releases: 0"
+    },
+    "rename": {
+      "short": "Migrate",
+      "title": "Rename it in one step",
+      "body": "A migration renames name to full_name right away. The new version of the app expects the new name.",
+      "changed": "Releases: 1"
+    },
+    "oldBreaks": {
+      "short": "Breaks",
+      "title": "Old servers break",
+      "body": "Servers still running the old version ask for the column name, which no longer exists. About half of requests fail until every server is updated.",
+      "changed": "Errors: 50%"
+    },
+    "rollbackFails": {
+      "short": "Stuck",
+      "title": "Rolling back does not help",
+      "body": "Going back to the old app version fails too, because the data has already changed shape. You must also reverse the migration under pressure.",
+      "changed": "Undo: needs a reverse migration"
+    },
+    "expand": {
+      "short": "Expand",
+      "title": "Add the new column first",
+      "body": "The first release only adds full_name and copies existing data into it. Both columns exist, so old and new versions of the app both work.",
+      "changed": "Releases: 1"
+    },
+    "deployNew": {
+      "short": "Deploy",
+      "title": "Deploy the new app",
+      "body": "The new version writes to both columns and reads the new one. Old servers still running keep working, and you can roll back at any time.",
+      "changed": "Releases: 2"
+    },
+    "switch": {
+      "short": "Verify",
+      "title": "Everything uses the new column",
+      "body": "Once every server runs the new version and the data is checked, the old column is no longer read by anyone.",
+      "changed": "Errors: 0%"
+    },
+    "contract": {
+      "short": "Contract",
+      "title": "Drop the old column later",
+      "body": "A later release removes the old column. Nothing depends on it, so nothing breaks, and the change took three safe steps instead of one risky one.",
+      "changed": "Releases: 3"
+    }
+  },
+  "deeper": {
+    "a": {
+      "title": "Backward compatible is the rule",
+      "body": "During a deploy two versions of your code run against one database, so every schema change must work with both. Martin Fowler's name for the technique is parallel change, also known as expand and contract."
+    },
+    "b": {
+      "title": "Migrations belong in the pipeline",
+      "body": "Run migrations as a pipeline step, not by hand, and keep each one small and reversible where possible. Dropping data is the one step you cannot take back, so do it last and only after a backup."
+    }
+  },
+  "quiz": {
+    "q": "In expand and contract, when do you drop the old column?",
+    "a": "In the first release, to keep things tidy",
+    "b": "Only in a later release, once nothing uses it",
+    "c": "Before the new version is deployed",
+    "answer": "b",
+    "why": "The old column stays until every server and query has stopped using it. Dropping it is the last, separate step."
+  }
+}

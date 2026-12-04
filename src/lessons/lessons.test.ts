@@ -3,6 +3,7 @@ import i18n from '../i18n'
 import type { Lesson, Params, Step } from '../story/types'
 import { chapters, lessons } from './index'
 import { assign } from './speed'
+import { SOURCES } from './sources'
 
 function combos(l: Lesson): Params[] {
   let out: Params[] = [{ ...l.defaults }]
@@ -17,11 +18,11 @@ function combos(l: Lesson): Params[] {
 const has = (key: string) => i18n.exists(key, { lng: 'en' })
 
 describe('lesson registry', () => {
-  it('has unique ids, sequential numbers and 12 lessons in 4 chapters', () => {
+  it('has unique ids, sequential numbers and 16 lessons in 5 chapters', () => {
     expect(new Set(lessons.map((l) => l.id)).size).toBe(lessons.length)
     expect(lessons.map((l) => l.number)).toEqual(lessons.map((_, i) => i + 1))
-    expect(lessons).toHaveLength(12)
-    expect(chapters).toHaveLength(4)
+    expect(lessons).toHaveLength(16)
+    expect(chapters).toHaveLength(5)
   })
 
   it('has English text for every chapter and lesson header', () => {
@@ -109,5 +110,52 @@ describe('story outcomes', () => {
 
   it('rolling updates with batches of 2 take fewer steps than batches of 1', () => {
     expect(story('rolling-deploy', { batch: '2', bug: false }).length).toBeLessThan(story('rolling-deploy', { batch: '1', bug: false }).length)
+  })
+})
+
+describe('lesson depth', () => {
+  it.each(lessons.map((l) => [l.id] as const))('%s has notes, a quiz and official sources', (id) => {
+    for (const lng of ['en', 'ar']) {
+      const deeper = i18n.getResource(lng, 'translation', `lessons.${id}.deeper`) as Record<string, { title: string; body: string }>
+      expect(Object.keys(deeper ?? {}).length, `${lng} deeper`).toBeGreaterThanOrEqual(2)
+      const quiz = i18n.getResource(lng, 'translation', `lessons.${id}.quiz`) as Record<string, string>
+      for (const f of ['q', 'a', 'b', 'c', 'answer', 'why']) expect(quiz?.[f]?.trim(), `${lng} quiz.${f}`).toBeTruthy()
+      expect(['a', 'b', 'c']).toContain(quiz.answer)
+    }
+    const en = i18n.getResource('en', 'translation', `lessons.${id}.quiz`) as Record<string, string>
+    const ar = i18n.getResource('ar', 'translation', `lessons.${id}.quiz`) as Record<string, string>
+    expect(ar.answer, 'same answer in every language').toBe(en.answer)
+    const sources = SOURCES[id] ?? []
+    expect(sources.length).toBeGreaterThanOrEqual(1)
+    for (const s of sources) expect(s.url).toMatch(/^https:\/\//)
+  })
+})
+
+describe('new lesson outcomes', () => {
+  const story = (id: string, p: Params) => lessons.find((l) => l.id === id)!.story(p)
+
+  it('promoting the same artifact keeps builds at one and production healthy', () => {
+    const last = story('build-once', { rebuild: false }).at(-1)!
+    expect(last.key).toBe('same')
+    expect(last.metrics.find((x) => x.id === 'builds')!.n).toBe(1)
+    expect(story('build-once', { rebuild: true }).at(-1)!.metrics.find((x) => x.id === 'builds')!.n).toBe(2)
+  })
+
+  it('only quarantining a flaky test avoids both reruns and shipped bugs', () => {
+    const end = (policy: string) => story('flaky-tests', { policy }).at(-1)!.metrics
+    expect(end('quarantine').find((x) => x.id === 'reruns')!.n).toBe(0)
+    expect(end('rerun').find((x) => x.id === 'shipped')!.n).toBe(1)
+    expect(end('retry').find((x) => x.id === 'shipped')!.n).toBe(0)
+  })
+
+  it('expand and contract never breaks the old app, a one-step rename does', () => {
+    const errors = (style: string) => Math.max(...story('db-migrations', { style }).map((s) => s.metrics.find((x) => x.id === 'errors')!.n ?? 0))
+    expect(errors('expand')).toBe(0)
+    expect(errors('onestep')).toBeGreaterThan(0)
+  })
+
+  it('a key committed in code is flagged, a stored key is never leaked', () => {
+    expect(story('secrets', { where: 'code' }).some((s) => s.metrics.find((x) => x.id === 'leaks')!.n === 1)).toBe(true)
+    expect(story('secrets', { where: 'store' }).every((s) => s.metrics.find((x) => x.id === 'leaks')!.n === 0)).toBe(true)
   })
 })

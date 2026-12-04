@@ -1,7 +1,7 @@
 {
   "title": "Roll back or fix forward",
   "body": "A bad release is live. Compare going back to the last good version with writing a fix.",
-  "notice": "Rolling back restores service in minutes because the old version is already built and tested.",
+  "notice": "Rolling back restores service in minutes because the old version is already built and tested. It only works cleanly if the release did not change data in a way the old version cannot read.",
   "controls": {
     "strategy": {
       "label": "Your plan",
@@ -66,5 +66,23 @@
       "body": "The fix works, but users lived with errors for 32 minutes instead of 7.",
       "changed": "Recovered after 32 min"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Rollback is not always possible",
+      "body": "If the new version changed the database in a way the old one cannot read, or already sent emails and charged cards, going back does not undo that. This is why schema changes are made in compatible steps."
+    },
+    "b": {
+      "title": "Measure how fast you recover",
+      "body": "DORA tracks failed deployment recovery time: how long it takes to recover from a deployment that needs immediate intervention. Rehearsed, one-step rollbacks are the usual way to keep it short."
+    }
+  },
+  "quiz": {
+    "q": "When is rolling back usually the better first move?",
+    "a": "When the cause is unknown and users are being hurt",
+    "b": "When you already know a two-line fix",
+    "c": "Never; always fix forward",
+    "answer": "a",
+    "why": "Restoring the last good version stops the harm quickly, and you can investigate calmly. Fixing forward fits when the fix is small, certain and fast to ship."
   }
 }

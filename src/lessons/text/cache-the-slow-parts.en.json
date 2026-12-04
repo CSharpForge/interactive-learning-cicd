@@ -56,5 +56,23 @@
       "body": "With {{commits}} commits a day, that is {{perDay}} minutes of waiting you no longer pay for.",
       "changed": "Saved per day: {{perDay}} min"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "The cache key decides everything",
+      "body": "A cache is looked up by a key, usually a hash of the lockfile. Change a dependency and the key changes, so you get a fresh cache. A key that never changes serves stale files forever."
+    },
+    "b": {
+      "title": "Caches are disposable",
+      "body": "GitHub Actions removes cache entries not accessed for over 7 days, and a repository's caches default to a 10 GB total. A build must still work from an empty cache; the cache only makes it faster."
+    }
+  },
+  "quiz": {
+    "q": "Your cache key is a hash of package-lock.json. You upgrade one dependency. What happens?",
+    "a": "The old cache is reused unchanged",
+    "b": "The key changes, so it is a cache miss and a new cache is saved",
+    "c": "The pipeline fails",
+    "answer": "b",
+    "why": "A changed lockfile gives a new hash and so a new key. The first run rebuilds and saves it, and later runs hit it."
   }
 }

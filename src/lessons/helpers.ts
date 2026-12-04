@@ -14,6 +14,7 @@ const STYLE: Record<string, { icon: string; hue: Hue }> = {
   scan: { icon: 'gate', hue: 'butter' },
   staging: { icon: 'staging', hue: 'sky' },
   deploy: { icon: 'deploy', hue: 'mint' },
+  db: { icon: 'cache', hue: 'butter' },
 }
 
 /** A route scene: node ids in order, a status per node, and where the commit marker sits. */

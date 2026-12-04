@@ -56,5 +56,23 @@
       "body": "The commit reaches production. Gates cost seconds, and they stop quality from drifting down.",
       "changed": "Deploy: 20 s"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Coverage shows what ran, not what is right",
+      "body": "A test can execute a line without checking its result. Martin Fowler calls coverage useful for finding code that is not tested, but a poor target. Treat it as a floor that catches neglect, not as proof of quality."
+    },
+    "b": {
+      "title": "Keep gates few and explained",
+      "body": "A gate nobody trusts gets bypassed. Make the rules automatic and easy to understand, so a failure tells people exactly what to fix."
+    }
+  },
+  "quiz": {
+    "q": "All tests pass but coverage is below the required bar. What does the gate do?",
+    "a": "Lets the commit through, since the tests passed",
+    "b": "Blocks it, because the rule covers coverage too",
+    "c": "Deletes the failing tests",
+    "answer": "b",
+    "why": "A gate enforces its own rule, separate from the tests. Passing tests do not excuse a missed bar."
   }
 }

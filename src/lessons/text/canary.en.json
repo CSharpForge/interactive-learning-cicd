@@ -59,5 +59,23 @@
       "body": "The remaining servers update and the release is complete.",
       "changed": "On v2: 4 of 4"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Watch the right numbers",
+      "body": "Google's SRE workbook gives the example: a canary taking 5% of traffic with 20% errors adds only about 1% to the overall error rate, which can hide in noise. Compare the canary against the old version, not against the total."
+    },
+    "b": {
+      "title": "Give the canary enough traffic",
+      "body": "Start small, but not so small that nothing reaches it. A canary that sees almost no requests can look healthy simply because it was never tested."
+    }
+  },
+  "quiz": {
+    "q": "A canary gets 5% of traffic and 20% of its requests fail. About what share of all requests fail?",
+    "a": "20%",
+    "b": "1%",
+    "c": "5%",
+    "answer": "b",
+    "why": "5% of traffic times 20% failures is 1% of all requests. That is why you compare the canary with the control group."
   }
 }

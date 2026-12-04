@@ -1,0 +1,78 @@
+{
+  "title": "Build once, deploy everywhere",
+  "body": "The version you test should be the exact thing you ship. See what goes wrong when each environment builds its own copy.",
+  "notice": "Switch off \"Rebuild for production\" and the same artifact moves forward untouched: what was tested is what runs.",
+  "controls": {
+    "rebuild": {
+      "label": "Rebuild for production"
+    }
+  },
+  "steps": {
+    "push": {
+      "short": "Push",
+      "title": "You push a commit",
+      "body": "The pipeline starts from one commit. Whatever it produces should come from this commit and nothing else.",
+      "changed": "Commit a1b2c3 is waiting"
+    },
+    "build": {
+      "short": "Build",
+      "title": "Build one artifact",
+      "body": "The pipeline compiles the code and packages it once into an artifact (an image or a package). It is stamped with a version so it can be traced.",
+      "changed": "Builds: 1"
+    },
+    "staging": {
+      "short": "Staging",
+      "title": "Test that artifact in staging",
+      "body": "The artifact is installed in staging, which looks like production. Checks run against exactly these bytes.",
+      "changed": "Staging: running"
+    },
+    "stagingOk": {
+      "short": "Tested",
+      "title": "Staging passes",
+      "body": "The artifact behaves. If you ship exactly this, you ship something that has been tested.",
+      "changed": "Staging: tested ok"
+    },
+    "rebuild": {
+      "short": "Rebuild",
+      "title": "Production builds its own copy",
+      "body": "Production rebuilds from source. Hours have passed, and a dependency released a new version in between, so this build is not the same as the tested one.",
+      "changed": "Builds: 2"
+    },
+    "differs": {
+      "short": "Surprise",
+      "title": "Production behaves differently",
+      "body": "The new build pulled the newer dependency and a part of the app breaks, even though staging was green. About 30% of requests fail.",
+      "changed": "Errors: 30%"
+    },
+    "promote": {
+      "short": "Promote",
+      "title": "Promote the same artifact",
+      "body": "The exact artifact tested in staging is sent to production. Only the environment settings change, never the build.",
+      "changed": "Builds: still 1"
+    },
+    "same": {
+      "short": "Live",
+      "title": "Production runs what was tested",
+      "body": "The same bytes run in production, so the staging result is meaningful evidence. If something breaks, you know it is the environment, not a different build.",
+      "changed": "Errors: 0%"
+    }
+  },
+  "deeper": {
+    "a": {
+      "title": "Artifacts are immutable",
+      "body": "Treat a built artifact, such as a container image, as read-only. Promote it from one environment to the next, and keep settings (like database addresses) outside it, in configuration. The Twelve-Factor App calls this strict separation of config from code."
+    },
+    "b": {
+      "title": "Pin your dependencies",
+      "body": "Builds drift when they download whatever is newest. A lockfile pins exact versions, and Google's SRE book describes hermetic builds: the same inputs always give the same output, whoever builds and wherever."
+    }
+  },
+  "quiz": {
+    "q": "Staging passed, but you rebuild for production. What is the risk?",
+    "a": "None, builds are always identical",
+    "b": "The production build may differ from the one you tested",
+    "c": "Production becomes slower to deploy",
+    "answer": "b",
+    "why": "A rebuild can pick up newer dependencies or a different environment, so the tested artifact and the shipped one are no longer the same."
+  }
+}

@@ -6,7 +6,7 @@ one topic, short visual lessons, original content). Only app-specific notes live
 - Topic: CI/CD pipelines. Live at https://cicd.visualizedalgorithms.org. Route topic id: `cicd`.
 - Accent color: violet (`--accent` in `src/styles/tokens.css`, light + dark values).
 - Languages: English (source) and Arabic (RTL). The Arabic should be reviewed by a native speaker.
-- 12 lessons in 4 chapters (see `src/lessons/index.ts`):
+- 16 lessons in 5 chapters (see `src/lessons/index.ts`):
   1. Pipeline basics: how a commit travels, a broken stage stops the line, staging first.
   2. Speed and quality: run tests in parallel (runners slider), cache the slow parts (toggle),
      quality gates (coverage bar slider).

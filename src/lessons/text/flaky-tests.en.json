@@ -1,0 +1,89 @@
+{
+  "title": "Flaky tests",
+  "body": "A test that fails at random teaches people to ignore red builds. Compare three ways of coping.",
+  "notice": "Only quarantine keeps the main line green and honest at the same time: the flaky test still runs, but it no longer blocks anyone.",
+  "controls": {
+    "policy": {
+      "label": "How the team copes",
+      "options": {
+        "rerun": "Rerun by hand",
+        "retry": "Auto-retry",
+        "quarantine": "Quarantine"
+      }
+    }
+  },
+  "steps": {
+    "run": {
+      "short": "Tests",
+      "title": "The tests run",
+      "body": "A commit that changed nothing near the checkout code goes through the test stage.",
+      "changed": "Tests: running"
+    },
+    "flake": {
+      "short": "Red",
+      "title": "One test fails",
+      "body": "The failure is in a test unrelated to the change. Nothing about the code is wrong, yet the pipeline is red. This is a flaky test: same code, different result.",
+      "changed": "Tests: failed (1 test)"
+    },
+    "quarantine": {
+      "short": "Isolate",
+      "title": "Move it to quarantine",
+      "body": "The test is tagged and moved to a quarantine group. It still runs and reports, but it no longer blocks merges. A ticket is opened for its owner.",
+      "changed": "Blocking tests: all stable"
+    },
+    "green": {
+      "short": "Green",
+      "title": "The line stays trustworthy",
+      "body": "The pipeline is green for a real reason and the team keeps trusting red. The flaky test is fixed on its own schedule, then returns to the blocking set.",
+      "changed": "Pipeline: green"
+    },
+    "autoRetry": {
+      "short": "Retry",
+      "title": "The pipeline retries it",
+      "body": "The runner retries the failed test automatically (here once). It costs a little time but needs no human.",
+      "changed": "Reruns: 1"
+    },
+    "retryPass": {
+      "short": "Passed",
+      "title": "It passes on the retry",
+      "body": "The build goes green, but the flakiness is now invisible. Retries are fine as a stop-gap only if every retry is counted and the worst offenders are fixed.",
+      "changed": "Pipeline: green (after retry)"
+    },
+    "rerun": {
+      "short": "Rerun",
+      "title": "Someone reruns the job",
+      "body": "A developer notices the failure, shrugs and presses rerun. The whole pipeline repeats, so the wait grows to about {{minutes}} minutes.",
+      "changed": "Time: 12 min"
+    },
+    "rerunPass": {
+      "short": "Lesson",
+      "title": "\"Just rerun it\"",
+      "body": "It passes the second time, so everyone learns that red does not always mean broken. That habit is the real cost of flakiness.",
+      "changed": "Reruns: 1"
+    },
+    "realBug": {
+      "short": "Missed",
+      "title": "A real failure is ignored",
+      "body": "Weeks later a genuine bug fails the same suite. People assume it is flaky, rerun until it passes by luck and ship. A bug reaches production.",
+      "changed": "Bugs shipped: 1"
+    }
+  },
+  "deeper": {
+    "a": {
+      "title": "How common is it?",
+      "body": "Google's testing blog reported that almost 16% of their tests had some level of flakiness, and that about 84% of pass-to-fail transitions they observed involved a flaky test. Even strong teams live with some, so the policy matters more than hoping for zero."
+    },
+    "b": {
+      "title": "Fix the cause, not the symptom",
+      "body": "Typical causes are timing and sleeps, tests that depend on each other's order or shared state, and calls to real external services. Making the test deterministic is the cure; retries and quarantine only buy time."
+    }
+  },
+  "quiz": {
+    "q": "Which approach keeps the main line trustworthy without blocking everyone?",
+    "a": "Rerun until it passes",
+    "b": "Quarantine the test and track a fix",
+    "c": "Delete the whole test suite",
+    "answer": "b",
+    "why": "Quarantine keeps the flaky test running and visible, but stops it blocking merges, so red still means something."
+  }
+}

@@ -12,5 +12,23 @@
         "deploy": "Deploy"
       }
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Fail fast, cheapest first",
+      "body": "Put quick checks such as lint and unit tests before slow ones such as integration tests and deploys. A failure then costs seconds instead of a whole run, and the red stage tells you where to look."
+    },
+    "b": {
+      "title": "A red build is a stop sign",
+      "body": "In continuous integration a broken mainline build is fixed before new work starts. Teams that live with red builds soon cannot tell a new failure from an old one."
+    }
+  },
+  "quiz": {
+    "q": "Tests fail in a pipeline. What should happen to the deploy stage?",
+    "a": "It runs anyway, as an extra test",
+    "b": "It is skipped and production stays unchanged",
+    "c": "It retries until the tests pass",
+    "answer": "b",
+    "why": "A failed stage stops the line. Later stages are skipped, so the broken commit never reaches production."
   }
 }

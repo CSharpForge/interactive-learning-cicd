@@ -54,8 +54,26 @@
     "done": {
       "short": "Done",
       "title": "All servers are updated",
-      "body": "Every server runs v2, and users never saw any downtime.",
+      "body": "Every server runs v2, and users saw no downtime in this run, because each batch was drained before it was updated.",
       "changed": "On v2: 4 of 4 · downtime 0 s"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Kubernetes does this by default",
+      "body": "A Kubernetes Deployment updates in a rolling way. By default it keeps at least 75% of the desired pods up (25% max unavailable) and allows at most 25% extra pods (max surge) while it works."
+    },
+    "b": {
+      "title": "No downtime needs readiness checks",
+      "body": "A new server should join the rotation only once it reports ready, and an old one should be drained before it stops. Without that, a rolling update can still drop requests."
+    }
+  },
+  "quiz": {
+    "q": "During a rolling deploy of 4 servers, two are swapped at once. What share of capacity remains while they are out?",
+    "a": "100%",
+    "b": "50%",
+    "c": "25%",
+    "answer": "b",
+    "why": "Two of four servers are out, so the other two carry everything: 50% of capacity. Bigger batches finish sooner but leave less headroom."
   }
 }

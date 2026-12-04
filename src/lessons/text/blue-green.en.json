@@ -56,5 +56,23 @@
       "body": "The load balancer points at blue again. Users recover in about a second, and nothing had to be rebuilt.",
       "changed": "Undo time: 1 s"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "The database is the hard part",
+      "body": "Both environments usually share one database, so a schema change must work for both versions at once (the expand and contract pattern). Flipping back is only instant if the data still suits the old version."
+    },
+    "b": {
+      "title": "It costs a second environment",
+      "body": "Blue/green needs capacity for two full copies, at least for a while. Teams often shrink the idle one after a release, which also gives up the instant undo."
+    }
+  },
+  "quiz": {
+    "q": "After the flip, green has a bug. What is the fastest fix?",
+    "a": "Rebuild blue from scratch",
+    "b": "Point the load balancer back at blue",
+    "c": "Patch green while it serves users",
+    "answer": "b",
+    "why": "Blue is still running v1, untouched. One load balancer change sends users back with nothing to rebuild."
   }
 }

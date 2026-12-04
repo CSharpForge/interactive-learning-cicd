@@ -59,5 +59,23 @@
       "body": "Once the feature is stable, delete the flag and the old code path so the code stays simple.",
       "changed": "Tidy up soon"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Not all flags are alike",
+      "body": "Pete Hodgson's article on feature toggles separates release toggles (short-lived), experiment toggles, ops toggles such as kill switches, and permission toggles (long-lived). Each has its own lifespan and owner."
+    },
+    "b": {
+      "title": "Dead flags are debt",
+      "body": "Every flag adds paths through the code. Remove a release flag once the feature is fully on, or you end up testing combinations nobody remembers."
+    }
+  },
+  "quiz": {
+    "q": "What does a feature flag separate?",
+    "a": "Code from tests",
+    "b": "Deploying code from releasing a feature to users",
+    "c": "Staging from production",
+    "answer": "b",
+    "why": "The code can be deployed switched off and turned on later for chosen users, with no new deploy to turn it off again."
   }
 }

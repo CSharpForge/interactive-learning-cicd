@@ -1,7 +1,7 @@
 {
   "title": "Run tests in parallel",
   "body": "A slow test suite is the most common reason pipelines feel slow. Split it across runners and watch the clock.",
-  "notice": "Add runners with the slider. Wall time shrinks, but machine time stays the same: you pay in machines, not in work.",
+  "notice": "Add runners with the slider. Wall time shrinks, but machine time stays about the same: you pay in machines, not in work.",
   "controls": {
     "runners": {
       "label": "Runners"
@@ -41,7 +41,7 @@
     "result": {
       "short": "Speed-up",
       "title": "Faster, same work",
-      "body": "The work is still {{total}} seconds of machine time, but you only wait {{wall}} seconds: {{speedup}} times faster.",
+      "body": "The work is still about {{total}} seconds of machine time, but you only wait {{wall}} seconds: {{speedup}} times faster. In practice each runner also pays some set-up time.",
       "changed": "Speed-up: {{speedup}}×"
     },
     "limit": {
@@ -50,5 +50,23 @@
       "body": "One more runner would only get you to {{next}} seconds, and nothing can beat the longest single suite ({{longest}} seconds). Split big suites to go further.",
       "changed": "Longest suite: {{longest}} s"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Split by time, not by count",
+      "body": "Giving every runner the same number of test files is unfair when files take different times. Balancing by past durations, like the longest-first order used here, keeps runners finishing together."
+    },
+    "b": {
+      "title": "Extra runners are not free",
+      "body": "Total machine time stays roughly the same, but every added runner repeats setup such as checkout and installing dependencies. Past a point you pay for more runners and save almost no waiting."
+    }
+  },
+  "quiz": {
+    "q": "You have 8 suites and the longest takes 30 s. What is the fastest possible wall time, however many runners you add?",
+    "a": "0 seconds",
+    "b": "30 seconds",
+    "c": "Total time divided by 8",
+    "answer": "b",
+    "why": "The step only ends when its slowest suite does, so nothing can beat the longest single suite. To go faster, split that suite."
   }
 }

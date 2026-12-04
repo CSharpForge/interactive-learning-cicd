@@ -20,7 +20,7 @@
   "home": {
     "eyebrow": "Interactive course",
     "title": "How CI/CD really works",
-    "sub": "Twelve short, visual lessons. Step through each story on an isometric map, change a setting, and watch what happens.",
+    "sub": "Sixteen short, visual lessons. Step through each story on an isometric map, change a setting, and watch what happens.",
     "start": "Start with lesson 1",
     "continue": "Continue: {{title}}",
     "progress": "{{done}} of {{total}} lessons completed",
@@ -90,7 +90,12 @@
     "deploys": "Deploys",
     "time": "Pipeline time",
     "stages": "Checks",
-    "shipped": "Bugs shipped"
+    "shipped": "Bugs shipped",
+    "builds": "Builds",
+    "reruns": "Reruns",
+    "releases": "Releases",
+    "leaks": "Leaked keys",
+    "exposed": "Exposed for"
   },
   "units": {
     "none": "—",
@@ -139,7 +144,8 @@
     "blue1": "Blue 1",
     "blue2": "Blue 2",
     "green1": "Green 1",
-    "green2": "Green 2"
+    "green2": "Green 2",
+    "db": "Database"
   },
   "chips": {
     "copyOfProd": "prod copy",
@@ -164,7 +170,28 @@
     "undoReady": "undo ready",
     "restoring": "restoring v{{v}}",
     "flagOn": "on · {{pct}}%",
-    "flagOff": "off"
+    "flagOff": "off",
+    "artifact": "artifact v{{v}}",
+    "newBuild": "new build",
+    "testedOk": "tested ok",
+    "failedOnce": "failed once",
+    "quarantined": "quarantined",
+    "retrying": "retry {{n}}",
+    "passedOnRetry": "passed on retry",
+    "rerunByHand": "rerun by hand",
+    "passedOnRerun": "passed on rerun",
+    "ignored": "ignored",
+    "renamed": "renamed",
+    "oldAppBroken": "old app broken",
+    "bothColumns": "both columns",
+    "oldColumnDropped": "old column gone",
+    "keyInCode": "key in code",
+    "keyInHistory": "key in history",
+    "keyFound": "key found",
+    "rotated": "rotated",
+    "injected": "injected",
+    "redacted": "masked in logs",
+    "fromStore": "from store"
   },
   "chapters": {
     "basics": {
@@ -182,6 +209,10 @@
     "control": {
       "title": "Staying in control",
       "blurb": "Recover from bad releases, separate deploy from release with flags, and design your own pipeline."
+    },
+    "practice": {
+      "title": "Real-world pipelines",
+      "blurb": "Build once, cope with flaky tests, change a database safely and keep secrets out of the pipeline."
     }
   },
   "steps": {
@@ -263,5 +294,16 @@
       "body": "Because {{stage}} failed, the later stages never start. Production keeps running the last good version, so users never see the broken code.",
       "changed": "Production: unchanged"
     }
+  },
+  "deeper": {
+    "heading": "Go deeper",
+    "sources": "Checked against",
+    "newTab": "opens in a new tab"
+  },
+  "quiz": {
+    "heading": "Check yourself",
+    "correct": "Correct!",
+    "wrong": "Not quite.",
+    "again": "Try again"
   }
 }
