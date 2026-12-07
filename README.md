@@ -5,7 +5,44 @@ Step through each story on an isometric map, change a setting (runners, cache, c
 canary traffic, feature flags...) and watch the metrics react. A final sandbox lets you build
 your own pipeline and see which bugs it catches.
 
-Live: https://cicd.visualizedalgorithms.org
+**[Try it live →](https://cicd.visualizedalgorithms.org)**
+
+![First lesson of CI/CD, interactive: an interactive diagram next to step-by-step notes](docs/screenshot-lesson.png)
+
+## What you'll learn
+
+**1. Pipeline basics**
+
+1. How a commit travels
+2. A broken stage stops the line
+3. Staging first, production second
+
+**2. Speed and quality**
+
+4. Run tests in parallel
+5. Cache the slow parts
+6. Quality gates
+
+**3. Safe releases**
+
+7. Rolling deploy
+8. Blue/green deploy
+9. Canary release
+
+**4. Staying in control**
+
+10. Roll back or fix forward
+11. Feature flags
+12. Build your own pipeline
+
+**5. Real-world pipelines**
+
+13. Build once, deploy everywhere
+14. Flaky tests
+15. Change the database without downtime
+16. Keep secrets out of the pipeline
+
+![Course overview with all 16 lessons](docs/screenshot-overview.png)
 
 ## Stack
 
