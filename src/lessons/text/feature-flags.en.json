@@ -61,6 +61,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Unfinished work on the mainline",
+      "body": "Accelerate (chapter 4) counts trunk-based development, with few branches that live only briefly, among the technical practices behind better delivery performance. Flags are what let unfinished features sit on the mainline switched off. Continuous Delivery (chapter 13) covers keeping an application releasable while it changes."
+    },
     "a": {
       "title": "Not all flags are alike",
       "body": "Pete Hodgson's article on feature toggles separates release toggles (short-lived), experiment toggles, ops toggles such as kill switches, and permission toggles (long-lived). Each has its own lifespan and owner."

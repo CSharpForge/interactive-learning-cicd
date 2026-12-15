@@ -4,6 +4,10 @@
   "notice": "Watch the Build, Tests and Deploy tiles above the map. Each one fills in only after its stage has passed.",
   "controls": {},
   "deeper": {
+    "book": {
+      "title": "The deployment pipeline",
+      "body": "Continuous Delivery (chapter 5) calls the deployment pipeline the key pattern behind continuous delivery: every change runs through it and gives feedback. The first stage compiles, runs mostly unit tests and stores the binaries; each later stage tests the same build further, and confidence grows with every stage it passes."
+    },
     "a": {
       "title": "Continuous integration in one rule",
       "body": "Martin Fowler's definition: everyone merges into the shared mainline at least daily, and each merge is verified by an automated build that includes tests. The pipeline you just watched is that check."

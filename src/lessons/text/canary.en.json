@@ -61,6 +61,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "A release you can back out of",
+      "body": "Martin Fowler credits Continuous Delivery with describing canary releasing, which the book places among its release techniques (chapter 10). A canary fits the book's goals for any release: rehearse it, automate it, and keep the ability to back it out if things do not go to plan."
+    },
     "a": {
       "title": "Watch the right numbers",
       "body": "Google's SRE workbook gives the example: a canary taking 5% of traffic with 20% errors adds only about 1% to the overall error rate, which can hide in noise. Compare the canary against the old version, not against the total."

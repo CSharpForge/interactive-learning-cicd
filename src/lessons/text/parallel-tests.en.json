@@ -52,6 +52,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Split the suite, run it at once",
+      "body": "Continuous Delivery (chapter 5) expects the CI server to split slow test suites so they run in parallel, for example on a build grid, to get feedback sooner. Chapter 8 covers automated acceptance testing, the slow stage where this matters most."
+    },
     "a": {
       "title": "Split by time, not by count",
       "body": "Giving every runner the same number of test files is unfair when files take different times. Balancing by past durations, like the longest-first order used here, keeps runners finishing together."

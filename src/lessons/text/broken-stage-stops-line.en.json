@@ -14,6 +14,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Stop the line",
+      "body": "Continuous Delivery (chapter 5) takes a rule from continuous integration (chapter 3) and applies it to the whole pipeline: if any stage fails, stop the line. The whole team owns the failure and fixes it before doing anything else, because every commit is expected to build and pass every test."
+    },
     "a": {
       "title": "Fail fast, cheapest first",
       "body": "Put quick checks such as lint and unit tests before slow ones such as integration tests and deploys. A failure then costs seconds instead of a whole run, and the red stage tells you where to look."

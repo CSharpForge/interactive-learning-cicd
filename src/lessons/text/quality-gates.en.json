@@ -58,6 +58,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Thresholds fail the build like tests do",
+      "body": "Continuous Delivery (chapter 5) adds code analysis to the commit stage, with tools reporting things like test coverage and maintainability, and says that missing a preset threshold should fail the commit stage just as a failing test does. Chapter 7 is about designing that commit stage."
+    },
     "a": {
       "title": "Coverage shows what ran, not what is right",
       "body": "A test can execute a line without checking its result. Martin Fowler calls coverage useful for finding code that is not tested, but a poor target. Treat it as a floor that catches neglect, not as proof of quality."

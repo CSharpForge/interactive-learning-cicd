@@ -111,13 +111,17 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "A few kinds of test in the first stage",
+      "body": "Continuous Delivery (chapter 5) calls the first suite commit stage tests rather than unit tests: most are unit tests, but a small selection of other kinds raises confidence that the application really works. Slower acceptance and capacity tests follow later. Chapter 4 is about planning that testing strategy."
+    },
     "a": {
       "title": "Every check has a blind spot",
       "body": "Lint cannot see logic errors, tests cannot see problems that only appear with real data, and a scan only knows patterns it has been taught. Layered checks cover each other's gaps."
     },
     "b": {
       "title": "Cheap checks first",
-      "body": "Quick narrow checks run early and slow broad ones later, so most mistakes are caught for a few seconds of cost. The OWASP CI/CD risks list also reminds you the pipeline itself must be secured."
+      "body": "Quick narrow checks run early and slow broad ones later, so most mistakes are caught for a few seconds of cost. The pipeline itself also needs protecting, because it can reach production."
     }
   },
   "quiz": {

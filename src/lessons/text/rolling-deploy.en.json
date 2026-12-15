@@ -59,6 +59,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Same process, then a smoke test",
+      "body": "Continuous Delivery (chapter 5) asks for the same deployment process in every environment, so it is tested each time anyone deploys, and for an automated smoke test after each deployment to check the application is up and its dependencies answer. Chapter 10 covers deploying and releasing applications."
+    },
     "a": {
       "title": "Kubernetes does this by default",
       "body": "A Kubernetes Deployment updates in a rolling way. By default it keeps at least 75% of the desired pods up (25% max unavailable) and allows at most 25% extra pods (max surge) while it works."

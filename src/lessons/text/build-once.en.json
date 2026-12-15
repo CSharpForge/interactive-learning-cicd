@@ -58,6 +58,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Only build your binaries once",
+      "body": "Continuous Delivery (chapter 5) makes this a pipeline rule: build in the commit stage, then reuse those exact binaries everywhere. Rebuilding wastes time and risks releasing something other than what was tested, for example after a compiler or library changes. Some pipelines store a hash of each binary and check it at every stage."
+    },
     "a": {
       "title": "Artifacts are immutable",
       "body": "Treat a built artifact, such as a container image, as read-only. Promote it from one environment to the next, and keep settings (like database addresses) outside it, in configuration. The Twelve-Factor App calls this strict separation of config from code."

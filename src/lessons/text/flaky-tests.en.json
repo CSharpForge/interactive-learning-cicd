@@ -69,6 +69,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Tests must be trustworthy",
+      "body": "Accelerate (chapter 4) lists test automation among the technical practices that predict delivery performance, and stresses that the tests must be reliable: a failure should mean a real defect, and a pass should give the team confidence to release."
+    },
     "a": {
       "title": "How common is it?",
       "body": "Google's testing blog reported that almost 16% of their tests had some level of flakiness, and that about 84% of pass-to-fail transitions they observed involved a flaky test. Even strong teams live with some, so the policy matters more than hoping for zero."

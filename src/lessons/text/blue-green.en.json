@@ -58,6 +58,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "From the book that named the practice",
+      "body": "Martin Fowler points readers to Continuous Delivery for the details of blue-green deployment, which the book covers among its release techniques (chapter 10). Its plan for releases includes migrating production data as part of both the upgrade and the rollback, and chapter 12 is about managing that data."
+    },
     "a": {
       "title": "The database is the hard part",
       "body": "Both environments usually share one database, so a schema change must work for both versions at once (the expand and contract pattern). Flipping back is only instant if the data still suits the old version."

@@ -58,6 +58,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Deploy into a copy of production",
+      "body": "Continuous Delivery (chapter 5) names a common reason go-lives fail: production differs from the test environments. Its advice is to test on environments as similar as possible to production, and chapter 11 is about managing infrastructure and environments so they stay that way."
+    },
     "a": {
       "title": "Staging only helps if it resembles production",
       "body": "Differences in configuration, data volume or dependencies are why a release can pass staging and still fail live. Build staging from the same scripts as production so they stay alike."

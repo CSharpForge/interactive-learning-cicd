@@ -68,6 +68,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Plan the way back",
+      "body": "Continuous Delivery (chapter 5) lists what a release needs: a plan everyone shares, automation, rehearsals in production-like environments, the ability to back out, and a way to migrate data in both directions. Accelerate (chapter 2) counts time to restore service as one of its four measures of delivery performance."
+    },
     "a": {
       "title": "Rollback is not always possible",
       "body": "If the new version changed the database in a way the old one cannot read, or already sent emails and charged cards, going back does not undo that. This is why schema changes are made in compatible steps."

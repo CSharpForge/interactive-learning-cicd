@@ -62,6 +62,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Data has to move both ways",
+      "body": "Continuous Delivery (chapter 5) says a release needs a strategy for migrating configuration and production data as part of the upgrade and of the rollback. Chapter 12 is devoted to managing data, the part of a release that cannot simply be redeployed."
+    },
     "a": {
       "title": "Backward compatible is the rule",
       "body": "During a deploy two versions of your code run against one database, so every schema change must work with both. Martin Fowler's name for the technique is parallel change, also known as expand and contract."
