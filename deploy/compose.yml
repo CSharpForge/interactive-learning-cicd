@@ -1,0 +1,19 @@
+# Runs on the Docker server as /opt/ila-cicd/compose.yml, copied there by ./deploy.sh.
+# Nginx Proxy Manager forwards cicd.visualizedalgorithms.org to ila-cicd:80.
+name: ila-cicd
+services:
+  web:
+    image: ghcr.io/csharpforge/interactive-learning-cicd:${IMAGE_TAG:?set by deploy-app.sh}
+    container_name: ila-cicd
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    labels:
+      com.centurylinklabs.watchtower.enable: "false"
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
+    networks: [proxy]
+networks:
+  proxy:
+    name: nginx-proxy_default
+    external: true

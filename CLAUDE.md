@@ -19,7 +19,7 @@ one topic, short visual lessons, original content). Only app-specific notes live
   `npm test` tells you exactly which keys are missing.
 - Lint is ESLint on purpose: `oxlint` (the Vite template default) crashes on CPUs without AVX2
   (the dev box). TypeScript is pinned to 6.0.x because typescript-eslint does not support 7 yet.
-- Deploy: see the runbook in `../CLAUDE.md` (container on 192.168.0.200 behind NPM).
+- Deploy: `./deploy.sh` (CI builds the image, the shared script in CSharpForge/app-deploy runs it on 192.168.0.200 behind NPM; `--rollback`, `--status`). Runbook: `../CLAUDE.md`.
 
 ## Books
 Lessons are based on: Continuous Delivery (Humble & Farley), Accelerate (Forsgren, Humble & Kim), Site Reliability Engineering ch. 8. See `src/lessons/sources.ts` and the parent CLAUDE.md, "Books first".
